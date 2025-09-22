@@ -6,21 +6,21 @@ import (
 	"go-admin14dp/internal/domain/repositories"
 )
 
-type GetDashboardDataUsecase interface {
+type GetDashboardDataUseCase interface {
 	Execute(ctx context.Context) (*dto.DashboardResponse, error)
 }
 
-type getDashboardDataUsecase struct {
+type getDashboardDataUseCase struct {
 	trainingRepo repositories.TrainingRepository
 }
 
-func NewGetDashboardDataUseCase(trainingRepo repositories.TrainingRepository) GetDashboardDataUsecase {
-	return &getDashboardDataUsecase{
+func NewGetDashboardDataUseCase(trainingRepo repositories.TrainingRepository) GetDashboardDataUseCase {
+	return &getDashboardDataUseCase{
 		trainingRepo: trainingRepo,
 	}
 }
 
-func (uc *getDashboardDataUsecase) Execute(ctx context.Context) (*dto.DashboardResponse, error) {
+func (uc *getDashboardDataUseCase) Execute(ctx context.Context) (*dto.DashboardResponse, error) {
 	trainings, err := uc.trainingRepo.GetAll(ctx, repositories.TrainingFilter{
 		IsActive: &[]bool{true}[0],
 	})

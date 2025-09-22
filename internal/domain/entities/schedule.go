@@ -6,17 +6,19 @@ import (
 )
 
 type Schedule struct {
-	ID           uint
-	Title        string
-	FlightDate   *int64
-	Status       ScheduleStatus
-	MemberID     MemberID
-	InstructorID *MemberID
-	Member       *Member
-	Instructor   *Member
-	CreatedAt    time.Time
-	UpdatedAt    time.Time
+    ID           uint
+    Title        string
+    FlightDate   *int64
+    Status       ScheduleStatus
+    FlightType   FlightType
+    MemberID     MemberID
+    InstructorID *MemberID
+    Member       *Member
+    Instructor   *Member
+    CreatedAt    time.Time
+    UpdatedAt    time.Time
 }
+
 
 type ScheduleStatus string
 type FlightType string

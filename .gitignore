@@ -1,1 +1,5 @@
 .env
+
+# Documentation files
+/CLAUDE.md
+/CLEAN_ARCHITECTURE_GOLANG.md

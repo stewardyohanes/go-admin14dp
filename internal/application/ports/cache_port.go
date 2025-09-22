@@ -10,4 +10,5 @@ type CachePort interface {
 	Set(ctx context.Context, key string, value interface{}, expiration time.Duration) error
 	Delete(ctx context.Context, key string) error
 	Clear(ctx context.Context, pattern string) error
+	Close(ctx context.Context) error
 }
